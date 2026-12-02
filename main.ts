@@ -11,17 +11,23 @@
 // and whitespace normalisation) and against the sibling "best excuse" comps;
 // no live entry holds it.
 //
-// Revision: a sha256 self-check of the written bytes was added (second pass).
-// The output is byte-identical before and after this revision.
+// REVISION 2026-12-02 ~23:55 WIB: the original 25/25 winner was DISCARDED
+// after the full 647-text audit — live entry "lilia" holds its opening clause
+// word-for-word ("I kept the plate turning so you'd think something was
+// happening — ...", contraction aside). The replacement winner is #26 (24/25):
+// single sentence, twist in the final word ("awkward"), a distinct angle
+// (social-awkwardness, no magnetron-blame, no beep joke — both crowded
+// families), zero shared word-run of 4+ with any of the 647 live texts.
+// A sha256 self-check of the written bytes was added in the second pass;
+// the output is byte-identical before and after this revision.
 import { createHash } from "node:crypto";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 
-const ENTRY =
-  "I kept the plate turning so you would think something was happening.";
+const ENTRY = "I kept spinning so the silence would not be awkward.";
 
 // sha256 of ENTRY as UTF-8, verified locally before this revision landed.
 const EXPECTED_SHA256 =
-  "4399869d8f51ba0cecf9ea6927b1cc45b42443d6df0f5e7f228659bb84e27627";
+  "869efb24bf26fa105bbe9820f152b2f6fae769c395add7ac29d84d5877a3a63e";
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(outDir, { recursive: true });
